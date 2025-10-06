@@ -1,0 +1,8 @@
+[build]
+target = "thumbv8m.main-none-eabihf"
+
+[target.thumbv8m.main-none-eabihf]
+rustflags = [
+    "-C", "link-arg=--nmagic",  # turn off page alignment (saves flash space)
+    "-C", "link-arg=-Tlink.x",  # use linker script to set memory layout from memory.x file
+]
